@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "[Author Last Name]"
+    given-names: "[Author First Name]"
+title: "LOXEvoScan: Comparative molecular evolution of the LOX family across vertebrates"
+version: 0.1.0
+date-released: 2025-01-01
+url: "https://github.com/[username]/LOXEvoScan"
