@@ -1,0 +1,47 @@
+project:
+  name: LOXEvoScan
+  version: "0.1.0"
+
+entrez:
+  email: "your@email.com"
+  db: protein
+  retmax: 5
+
+filters:
+  min_length: 300
+  max_gap_fraction: 0.30
+  keyword: "lysyl oxidase"
+
+reference:
+  species: "Homo sapiens"
+  uniprot_id: "P28300"
+  domains:
+    signal_peptide: [1, 21]
+    propeptide: [22, 168]
+    crl_domain: [169, 250]
+    catalytic_core: [251, 417]
+
+biomechanical_categories:
+  high_load:
+    - "Equus caballus"
+    - "Macropus rufus"
+    - "Acinonyx jubatus"
+    - "Struthio camelus"
+    - "Antidorcas marsupialis"
+  medium_load:
+    - "Homo sapiens"
+    - "Canis lupus familiaris"
+    - "Rattus norvegicus"
+    - "Sus scrofa"
+    - "Bos taurus"
+  low_load:
+    - "Pteropus vampyrus"
+    - "Choloepus hoffmanni"
+    - "Talpa europaea"
+    - "Tursiops truncatus"
+    - "Dasypus novemcinctus"
+
+output:
+  sequences_dir: "data/sequences/"
+  aligned_dir: "data/aligned/"
+  results_dir: "results/"
