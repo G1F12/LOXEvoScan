@@ -1,0 +1,36 @@
+{
+  "total_sequences": 27,
+  "qc_passed": 27,
+  "qc_rejected": 0,
+  "alignment_length": 421,
+  "segments": {
+    "signal_peptide": {
+      "ref_range": [
+        1,
+        21
+      ],
+      "alignment_cols": 21
+    },
+    "propeptide": {
+      "ref_range": [
+        22,
+        168
+      ],
+      "alignment_cols": 149
+    },
+    "crl_domain": {
+      "ref_range": [
+        169,
+        250
+      ],
+      "alignment_cols": 82
+    },
+    "catalytic_core": {
+      "ref_range": [
+        251,
+        417
+      ],
+      "alignment_cols": 169
+    }
+  }
+}
