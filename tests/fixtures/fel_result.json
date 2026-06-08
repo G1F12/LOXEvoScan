@@ -1,0 +1,38 @@
+{
+  "content": {
+    "body": [
+      {
+        "Codon": 180,
+        "dS": 0.5,
+        "dN": 1.8,
+        "p-value": 0.03,
+        "LRT": 4.6,
+        "class": "Positive"
+      },
+      {
+        "Codon": 210,
+        "dS": 0.4,
+        "dN": 1.1,
+        "p-value": 0.08,
+        "LRT": 3.1,
+        "class": "Positive"
+      },
+      {
+        "Codon": 260,
+        "dS": 0.3,
+        "dN": 1.7,
+        "p-value": 0.01,
+        "LRT": 6.7,
+        "class": "Positive"
+      },
+      {
+        "Codon": 200,
+        "dS": 1.2,
+        "dN": 0.2,
+        "p-value": 0.02,
+        "LRT": 5.0,
+        "class": "Negative"
+      }
+    ]
+  }
+}

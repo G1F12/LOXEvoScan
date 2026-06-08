@@ -63,7 +63,9 @@ def test_compute_profile_filters_by_species(tmp_path):
         ],
     )
 
-    profile = compute_conservation_profile(fasta, species_subset=["Equus caballus", "Acinonyx jubatus"])
+    profile = compute_conservation_profile(
+        fasta, species_subset=["Equus caballus", "Acinonyx jubatus"]
+    )
 
     assert profile["n_sequences"].iloc[0] == 2
     assert profile["dominant_residue"].iloc[0] == "A"

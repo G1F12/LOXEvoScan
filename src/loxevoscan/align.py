@@ -29,7 +29,10 @@ def _write_records(records: list[tuple[str, str]], output_fasta: str | Path) -> 
                 handle.write(f"{sequence[start:start + 60]}\n")
 
 
-def _ensure_reference_header(alignment_fasta: str | Path, reference_accession: str = "P28300") -> None:
+def _ensure_reference_header(
+    alignment_fasta: str | Path,
+    reference_accession: str = "P28300",
+) -> None:
     records = _records_from_fasta(alignment_fasta)
     if any(_accession(record) == reference_accession for record in records):
         return
@@ -53,7 +56,9 @@ def _ensure_reference_header(alignment_fasta: str | Path, reference_accession: s
         normalized.append((header, sequence))
 
     if not reference_assigned:
-        raise RuntimeError(f"Reference accession {reference_accession} not found in {alignment_fasta}")
+        raise RuntimeError(
+            f"Reference accession {reference_accession} not found in {alignment_fasta}"
+        )
 
     _write_records(normalized, alignment_fasta)
 

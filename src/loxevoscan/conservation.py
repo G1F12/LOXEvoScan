@@ -178,10 +178,18 @@ def run_conservation_analysis(
             "n_positions": int(len(profile_all)),
         }
 
-    pd.concat(combined_all, ignore_index=True).to_csv(output_path / "conservation_all.csv", index=False)
-    pd.concat(combined_high, ignore_index=True).to_csv(output_path / "conservation_high_load.csv", index=False)
-    pd.concat(combined_low, ignore_index=True).to_csv(output_path / "conservation_low_load.csv", index=False)
-    pd.concat(combined_delta, ignore_index=True).to_csv(output_path / "delta_entropy.csv", index=False)
+    pd.concat(combined_all, ignore_index=True).to_csv(
+        output_path / "conservation_all.csv", index=False
+    )
+    pd.concat(combined_high, ignore_index=True).to_csv(
+        output_path / "conservation_high_load.csv", index=False
+    )
+    pd.concat(combined_low, ignore_index=True).to_csv(
+        output_path / "conservation_low_load.csv", index=False
+    )
+    pd.concat(combined_delta, ignore_index=True).to_csv(
+        output_path / "delta_entropy.csv", index=False
+    )
 
     return summary
 
@@ -212,7 +220,12 @@ def plot_conservation(
         delta = pd.read_csv(csv_dir / f"{domain}_delta_entropy.csv").sort_values("position")
 
         ax_left = axes[row, 0]
-        ax_left.plot(profile_all["position"], profile_all["entropy"], color="blue", label="All species")
+        ax_left.plot(
+            profile_all["position"],
+            profile_all["entropy"],
+            color="blue",
+            label="All species",
+        )
         ax_left.plot(profile_high["position"], profile_high["entropy"], "r--", label="High load")
         ax_left.plot(profile_low["position"], profile_low["entropy"], "g--", label="Low load")
         ax_left.set_ylim(0, 4.5)
@@ -251,7 +264,10 @@ def _domain_direction(mean_delta: float) -> str:
     return "no mean entropy shift between load groups"
 
 
-def write_conservation_report(summary_dict: dict[str, dict[str, Any]], output_path: str | Path) -> None:
+def write_conservation_report(
+    summary_dict: dict[str, dict[str, Any]],
+    output_path: str | Path,
+) -> None:
     """Write a Markdown report summarizing conservation and delta-entropy results."""
 
     output = Path(output_path)
@@ -265,7 +281,8 @@ def write_conservation_report(summary_dict: dict[str, dict[str, Any]], output_pa
         "# LOXEvoScan — Conservation Analysis Report",
         "",
         "## Summary Table",
-        "| Domain | Mean H (all) | Mean H (high) | Mean H (low) | Mean ΔH | Top variable positions |",
+        "| Domain | Mean H (all) | Mean H (high) | Mean H (low) | Mean ΔH | "
+        "Top variable positions |",
         "|--------|-------------|---------------|--------------|---------|----------------------|",
     ]
     for domain in DOMAINS:
@@ -310,11 +327,16 @@ def write_conservation_report(summary_dict: dict[str, dict[str, Any]], output_pa
         ]
     )
 
-    strongest = min(("propeptide", "crl_domain"), key=lambda domain: summary_dict[domain]["mean_delta_entropy"])
+    strongest = min(
+        ("propeptide", "crl_domain"),
+        key=lambda domain: summary_dict[domain]["mean_delta_entropy"],
+    )
     lines.append(
-        f"{DOMAIN_TITLES[strongest]} shows the strongest mean high-load conservation shift among the target domains. "
-        "Negative delta-entropy positions identify candidate residues where high-load species are more constrained than low-load species. "
-        "These patterns support follow-up selection testing focused on propeptide and CRL residues with the largest absolute delta-entropy values."
+        f"{DOMAIN_TITLES[strongest]} shows the strongest mean high-load conservation "
+        "shift among the target domains. Negative delta-entropy positions identify "
+        "candidate residues where high-load species are more constrained than "
+        "low-load species. These patterns support follow-up selection testing focused "
+        "on propeptide and CRL residues with the largest absolute delta-entropy values."
     )
     lines.append("")
     output.write_text("\n".join(lines), encoding="utf-8")

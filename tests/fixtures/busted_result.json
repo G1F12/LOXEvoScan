@@ -1,0 +1,24 @@
+{
+  "test results": {
+    "p-value": 0.03,
+    "LRT": 8.4
+  },
+  "branch attributes": {
+    "0": {
+      "Horse": {
+        "original name": "Horse"
+      }
+    }
+  },
+  "fits": {
+    "Unconstrained model": {
+      "Rate Distributions": {
+        "Test": [
+          [0.12, 0.62],
+          [0.74, 0.28],
+          [4.8, 0.10]
+        ]
+      }
+    }
+  }
+}

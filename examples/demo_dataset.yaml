@@ -1,0 +1,76 @@
+project:
+  name: LOXEvoScan demo
+  version: "0.1.0"
+
+entrez:
+  email: "your@email.com"
+  db: protein
+  retmax: 3
+
+filters:
+  min_length: 300
+  max_length: 500
+  max_gap_fraction: 0.30
+  keyword: "lysyl oxidase"
+
+reference:
+  species: "Homo sapiens"
+  uniprot_id: "P28300"
+  domains:
+    propeptide: [22, 168]
+    crl_domain: [169, 250]
+    catalytic_core: [251, 417]
+
+domain_boundaries:
+  propeptide: [22, 168]
+  crl: [169, 250]
+  catalytic: [251, 417]
+
+species:
+  - {name: "Equus caballus", common_name: horse, uniprot_id: Q9TTS3, category: high_load}
+  - {name: "Acinonyx jubatus", common_name: cheetah, uniprot_id: A0A337RZ37, category: high_load}
+  - {name: "Macropus rufus", common_name: kangaroo, uniprot_id: A0A5F8BQI3, category: high_load}
+  - {name: "Bos taurus", common_name: cow, uniprot_id: Q9TT13, category: high_load}
+  - {name: "Canis lupus familiaris", common_name: greyhound, uniprot_id: P28004, category: high_load}
+  - {name: "Homo sapiens", common_name: human, uniprot_id: P28300, category: medium_load}
+  - {name: "Canis lupus familiaris", common_name: dog, uniprot_id: P28004, category: medium_load}
+  - {name: "Rattus norvegicus", common_name: rat, uniprot_id: Q9Z1N5, category: medium_load}
+  - {name: "Oryctolagus cuniculus", common_name: rabbit, uniprot_id: Q28661, category: medium_load}
+  - {name: "Sus scrofa", common_name: pig, uniprot_id: Q29119, category: medium_load}
+  - {name: "Pteropus vampyrus", common_name: bat, uniprot_id: A0A2Y9PTV6, category: low_load}
+  - {name: "Choloepus hoffmanni", common_name: sloth, uniprot_id: A0A6P7TGC3, category: low_load}
+  - {name: "Talpa europaea", common_name: mole, uniprot_id: A0A6P8I3G6, category: low_load}
+  - {name: "Trichechus manatus", common_name: manatee, uniprot_id: A0A3Q2HFR5, category: low_load}
+  - {name: "Dasypus novemcinctus", common_name: armadillo, uniprot_id: A0A3Q2C7G5, category: low_load}
+
+biomechanical_categories:
+  high_load:
+    - "Equus caballus"
+    - "Acinonyx jubatus"
+    - "Macropus rufus"
+    - "Bos taurus"
+    - "Canis lupus familiaris"
+  medium_load:
+    - "Homo sapiens"
+    - "Canis lupus familiaris"
+    - "Rattus norvegicus"
+    - "Oryctolagus cuniculus"
+    - "Sus scrofa"
+  low_load:
+    - "Pteropus vampyrus"
+    - "Choloepus hoffmanni"
+    - "Talpa europaea"
+    - "Trichechus manatus"
+    - "Dasypus novemcinctus"
+
+selection:
+  analyses: [busted, absrel, fubar, fel]
+  timeout_seconds: 3600
+  fubar_posterior_threshold: 0.90
+  fel_discovery_p: 0.10
+  fel_strict_p: 0.05
+
+output:
+  sequences_dir: "demo_results/data/sequences"
+  aligned_dir: "demo_results/alignment"
+  results_dir: "demo_results"

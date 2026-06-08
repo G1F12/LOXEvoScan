@@ -1,0 +1,34 @@
+{
+  "grid": [[0.1, 2.3], [0.5, 0.5]],
+  "posterior": [],
+  "analysis results": [
+    {
+      "codon": 45,
+      "alpha": 0.1,
+      "beta": 2.3,
+      "Prob[alpha<beta]": 0.95,
+      "BayesFactor[alpha<beta]": 12.1
+    },
+    {
+      "codon": 168,
+      "alpha": 0.2,
+      "beta": 3.1,
+      "Prob[alpha<beta]": 0.97,
+      "BayesFactor[alpha<beta]": 18.0
+    },
+    {
+      "codon": 220,
+      "alpha": 0.2,
+      "beta": 1.8,
+      "Prob[alpha<beta]": 0.96,
+      "BayesFactor[alpha<beta]": 10.2
+    },
+    {
+      "codon": 100,
+      "alpha": 0.4,
+      "beta": 0.8,
+      "Prob[alpha<beta]": 0.75,
+      "BayesFactor[alpha<beta]": 2.0
+    }
+  ]
+}

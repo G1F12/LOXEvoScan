@@ -21,11 +21,17 @@ def test_validate_sequence_rejects_too_long():
 
 
 def test_validate_sequence_rejects_paralogue():
-    assert validate_sequence(_make_seq(417, description="LOXL2 protein")) == (False, "paralogue_fail")
+    assert validate_sequence(_make_seq(417, description="LOXL2 protein")) == (
+        False,
+        "paralogue_fail",
+    )
 
 
 def test_validate_sequence_rejects_wrong_keyword():
-    assert validate_sequence(_make_seq(417, description="collagen alpha")) == (False, "keyword_fail")
+    assert validate_sequence(_make_seq(417, description="collagen alpha")) == (
+        False,
+        "keyword_fail",
+    )
 
 
 def test_validate_sequence_rejects_invalid_chars():

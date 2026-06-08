@@ -98,7 +98,9 @@ def run_iqtree(
         encoding="utf-8",
     )
     if result.returncode != 0:
-        raise RuntimeError(f"IQ-TREE2 failed with return code {result.returncode}. See {iqtree_log}")
+        raise RuntimeError(
+            f"IQ-TREE2 failed with return code {result.returncode}. See {iqtree_log}"
+        )
 
     parsed = _parse_iqtree_log(f"{output_prefix}.log")
     parsed["treefile"] = f"{output_prefix}.treefile"

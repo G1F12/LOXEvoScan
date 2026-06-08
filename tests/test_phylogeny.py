@@ -5,8 +5,10 @@ from loxevoscan.phylogeny import (
     _leaf_state,
     _parsimony_score,
     annotate_tree,
-    test_load_clustering as run_clustering_test,
     write_tree_report,
+)
+from loxevoscan.phylogeny import (
+    test_load_clustering as run_clustering_test,
 )
 
 

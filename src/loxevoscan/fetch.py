@@ -198,7 +198,11 @@ def fetch_all_species(config_path: str = "configs/dataset.yaml") -> None:
         for species in species_list:
             ncbi_records = fetch_lox_ncbi(species, email, retmax=retmax)
             uniprot_records = fetch_lox_uniprot(species)
-            combined = {record["accession"]: record for record in ncbi_records + uniprot_records if record.get("accession")}
+            combined = {
+                record["accession"]: record
+                for record in ncbi_records + uniprot_records
+                if record.get("accession")
+            }
 
             valid_candidates: list[dict[str, Any]] = []
             for record in combined.values():
@@ -213,7 +217,10 @@ def fetch_all_species(config_path: str = "configs/dataset.yaml") -> None:
                 print(f"WARNING: No valid LOX found for {species}")
                 continue
 
-            ordered_valid = [best] + [candidate for candidate in valid_candidates if candidate is not best]
+            ordered_valid = [
+                best,
+                *[candidate for candidate in valid_candidates if candidate is not best],
+            ]
             for candidate in ordered_valid:
                 record = dict(candidate)
                 record["biomech_category"] = category

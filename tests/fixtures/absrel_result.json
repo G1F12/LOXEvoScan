@@ -1,0 +1,21 @@
+{
+  "branch attributes": {
+    "0": {
+      "Horse": {
+        "Corrected P-value": 0.02,
+        "LRT": 6.1,
+        "Rate Distributions": [[0.2, 0.8], [3.7, 0.2]]
+      },
+      "Cheetah": {
+        "Corrected P-value": 0.08,
+        "LRT": 3.0,
+        "Rate Distributions": [[0.4, 0.9], [2.1, 0.1]]
+      },
+      "Human": {
+        "Corrected P-value": 0.7,
+        "LRT": 0.2,
+        "Rate Distributions": [[0.5, 1.0]]
+      }
+    }
+  }
+}
